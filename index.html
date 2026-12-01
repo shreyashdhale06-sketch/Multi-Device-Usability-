@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="StridePulse Multi-Device Usability Testing Suite and UX Case Study — Interactive 5-screen / 3-flow prototype simulator, live SUS calculator, affinity synthesis, and before/after recommendations." />
+  <title>StridePulse — Multi-Device Usability Testing Suite &amp; Case Study</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Top Navigation -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="#overview" aria-label="StridePulse UX Research Home">
+        <span class="brand__mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 13H7L10 5L14 19L17 13H21" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <span>
+          <span class="brand__name">StridePulse</span>
+          <span class="brand__sub">UX Research &amp; Usability Suite</span>
+        </span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        aria-label="Toggle navigation menu"
+      >
+        <span class="nav-toggle__bar" aria-hidden="true"></span>
+        <span class="nav-toggle__bar" aria-hidden="true"></span>
+        <span class="nav-toggle__bar" aria-hidden="true"></span>
+      </button>
+
+      <nav class="site-nav" id="primary-nav" aria-label="Primary sections">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="#overview">Prototype</a></li>
+          <li><a class="site-nav__link" href="#test-plan">Test Plan &amp; SUS</a></li>
+          <li><a class="site-nav__link" href="#synthesis">Synthesis</a></li>
+          <li><a class="site-nav__link" href="#case-study">Recommendations</a></li>
+        </ul>
+        <div class="site-nav__meta">
+          <span class="viewport-pill" id="live-viewport-pill" aria-live="polite">Desktop · 1440px</span>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Section 1: Executive Overview & Interactive 5-Screen / 3-Flow Prototype Simulator -->
+    <section class="section hero-overview" id="overview" aria-labelledby="overview-title">
+      <div class="container">
+        <div class="overview-grid">
+          <div class="overview-copy">
+            <p class="eyebrow">
+              <span class="eyebrow__pill">Evaluative UX Study</span>
+              <span>StridePulse Mobile &amp; Responsive Web Prototype</span>
+            </p>
+            <h1 class="hero-title" id="overview-title">
+              Multi-Device Usability Testing Suite &amp; Case Study
+            </h1>
+            <p class="hero-lead">
+              End-to-end moderated usability evaluation of the StridePulse gamified step and habit tracker across <strong>Mobile (375px)</strong>, <strong>Tablet (768px)</strong>, and <strong>Desktop (1440px)</strong> viewports—covering 3 core user flows and 5 interactive prototype screens.
+            </p>
+
+            <dl class="kpi-strip" aria-label="Key study metrics">
+              <div class="kpi-card">
+                <dt>Participants</dt>
+                <dd>n = 3 Moderated</dd>
+              </div>
+              <div class="kpi-card">
+                <dt>Task Completion</dt>
+                <dd>91.7% (11/12)</dd>
+              </div>
+              <div class="kpi-card">
+                <dt>Baseline SUS</dt>
+                <dd>82.5 / 100</dd>
+              </div>
+              <div class="kpi-card">
+                <dt>Actionable Fixes</dt>
+                <dd>6 Prioritized</dd>
+              </div>
+            </dl>
+          </div>
+
+          <aside class="study-scope-card" aria-label="Study deliverables summary">
+            <h2 class="study-scope-card__title">Study Scope &amp; Deliverables</h2>
+            <ul class="study-scope-card__list">
+              <li><strong>3 Core Flows / 5 Screens:</strong> Onboarding, Daily Step &amp; Habit Check-in, and Streak &amp; Reminder Settings.</li>
+              <li><strong>3 Target Viewports:</strong> Mobile (375px), Tablet (768px), and Desktop (1440px) frame switcher.</li>
+              <li><strong>4 Benchmark Tasks + SUS:</strong> Live System Usability Scale scorer and completion/time metrics.</li>
+              <li><strong>Written Docs:</strong> <a class="inline-link" href="docs/usability-test-plan.md">Usability Test Plan</a> &amp; <a class="inline-link" href="docs/case-study-report.md">Case Study Report</a>.</li>
+            </ul>
+          </aside>
+        </div>
+
+        <!-- Interactive 5-Screen / 3-Flow Multi-Device Simulator -->
+        <div class="simulator-shell" aria-label="Interactive 5-Screen 3-Flow Prototype Simulator">
+          <div class="simulator-toolbar">
+            <div class="toolbar-group">
+              <span class="toolbar-label" id="flow-label">User Flow:</span>
+              <div class="segmented" role="group" aria-labelledby="flow-label">
+                <button type="button" class="segmented__btn is-active" data-flow="flow-1" aria-pressed="true">
+                  Flow 1: Onboarding
+                </button>
+                <button type="button" class="segmented__btn" data-flow="flow-2" aria-pressed="false">
+                  Flow 2: Daily Check-in
+                </button>
+                <button type="button" class="segmented__btn" data-flow="flow-3" aria-pressed="false">
+                  Flow 3: Streak &amp; Reminders
+                </button>
+              </div>
+            </div>
+
+            <div class="toolbar-group">
+              <span class="toolbar-label" id="device-label">Device Frame:</span>
+              <div class="segmented" role="group" aria-labelledby="device-label">
+                <button type="button" class="segmented__btn is-active" data-device="mobile" aria-pressed="true">
+                  Mobile (375px)
+                </button>
+                <button type="button" class="segmented__btn" data-device="tablet" aria-pressed="false">
+                  Tablet (768px)
+                </button>
+                <button type="button" class="segmented__btn" data-device="desktop" aria-pressed="false">
+                  Desktop (1440px)
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5-Screen Stepper Bar -->
+          <div class="screen-stepper" role="tablist" aria-label="5 Prototype Screens">
+            <button type="button" class="screen-tab is-active" role="tab" aria-selected="true" data-screen="1" data-screen-flow="flow-1">
+              <span class="screen-tab__num">S1</span>
+              <span class="screen-tab__name">Goal Calibration</span>
+            </button>
+            <button type="button" class="screen-tab" role="tab" aria-selected="false" data-screen="2" data-screen-flow="flow-1">
+              <span class="screen-tab__num">S2</span>
+              <span class="screen-tab__name">Habit Stack Picker</span>
+            </button>
+            <button type="button" class="screen-tab" role="tab" aria-selected="false" data-screen="3" data-screen-flow="flow-2">
+              <span class="screen-tab__num">S3</span>
+              <span class="screen-tab__name">Daily Step Ring</span>
+            </button>
+            <button type="button" class="screen-tab" role="tab" aria-selected="false" data-screen="4" data-screen-flow="flow-2">
+              <span class="screen-tab__num">S4</span>
+              <span class="screen-tab__name">Squad &amp; XP</span>
+            </button>
+            <button type="button" class="screen-tab" role="tab" aria-selected="false" data-screen="5" data-screen-flow="flow-3">
+              <span class="screen-tab__num">S5</span>
+              <span class="screen-tab__name">Streak &amp; Reminders</span>
+            </button>
+          </div>
+
+          <!-- Device Preview Stage -->
+          <div class="simulator-stage">
+            <div class="simulator-stage__meta">
+              <span id="sim-flow-badge" class="meta-chip">Flow 1 &middot; Onboarding</span>
+              <span id="sim-screen-meta" class="meta-chip meta-chip--neutral">Screen 1 of 5 &middot; Welcome &amp; Baseline Goal</span>
+              <span id="sim-device-meta" class="meta-chip meta-chip--dark">Frame: Mobile 375px</span>
+            </div>
+
+            <div class="device-viewport-wrap" id="device-viewport-wrap" data-device-mode="mobile">
+              <div class="device-frame" id="device-frame">
+                <div class="device-chrome">
+                  <span class="device-chrome__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="device-chrome__title" id="chrome-title">StridePulse App · 375 × 667</span>
+                  <span class="device-chrome__status">WCAG AA</span>
+                </div>
+
+                <!-- Simulated App Shell -->
+                <div class="app-shell" id="app-shell">
+                  <nav class="app-nav" aria-label="Prototype internal navigation">
+                    <strong class="app-nav__brand">StridePulse</strong>
+                    <div class="app-nav__pills">
+                      <button type="button" class="app-nav__pill" data-jump-screen="1">Onboard</button>
+                      <button type="button" class="app-nav__pill" data-jump-screen="3">Today</button>
+                      <button type="button" class="app-nav__pill" data-jump-screen="4">Squad</button>
+                      <button type="button" class="app-nav__pill" data-jump-screen="5">Settings</button>
+                    </div>
+                  </nav>
+
+                  <!-- Screen 1: Flow 1 Onboarding - Goal Calibration -->
+                  <div class="proto-screen is-active" data-proto-screen="1">
+                    <div class="proto-grid">
+                      <div class="proto-card">
+                        <span class="proto-tag">Flow 1 · Screen 1/5</span>
+                        <h3 class="proto-title">Calibrate your daily step baseline</h3>
+                        <p class="proto-text">Choose an adaptive daily step target. StridePulse adjusts by &plusmn;500 steps based on your 7-day rolling rhythm.</p>
+                        <div class="proto-control">
+                          <label for="sim-goal-range" class="proto-label">
+                            Daily Step Target: <strong id="sim-goal-output">8,500 steps</strong>
+                          </label>
+                          <input id="sim-goal-range" class="proto-range" type="range" min="4000" max="15000" step="500" value="8500" />
+                          <div class="proto-range-scale">
+                            <span>4,000 (Starter)</span>
+                            <span>8,500 (Balanced)</span>
+                            <span>15,000 (Trail)</span>
+                          </div>
+                        </div>
+                        <div class="proto-actions">
+                          <button type="button" class="btn btn--primary btn--sm" data-jump-screen="2">Continue to Habit Stack &rarr;</button>
+                        </div>
+                      </div>
+                      <div class="proto-card proto-card--soft">
+                        <h4 class="proto-subtitle">Baseline Sync Preview</h4>
+                        <ul class="proto-list">
+                          <li>7-day Health average: <strong>7,420 steps</strong></li>
+                          <li>Recommended start: <strong>8,500 steps</strong></li>
+                          <li>Estimated streak success: <strong>88%</strong></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Screen 2: Flow 1 Onboarding - Habit Stack Picker -->
+                  <div class="proto-screen" data-proto-screen="2">
+                    <div class="proto-grid">
+                      <div class="proto-card">
+                        <span class="proto-tag">Flow 1 · Screen 2/5</span>
+                        <h3 class="proto-title">Pick up to 3 micro-habits</h3>
+                        <p class="proto-text">Pair short daily habits with your walks to earn combo XP bonuses.</p>
+                        <div class="proto-checklist" id="sim-onboard-habits">
+                          <label class="proto-check-item">
+                            <input type="checkbox" checked data-habit-id="sunlight" />
+                            <span>Morning 15-min sunlight walk (+120 XP)</span>
+                          </label>
+                          <label class="proto-check-item">
+                            <input type="checkbox" checked data-habit-id="hydration" />
+                            <span>2.0L hydration checkpoint (+80 XP)</span>
+                          </label>
+                          <label class="proto-check-item">
+                            <input type="checkbox" data-habit-id="stroll" />
+                            <span>Post-dinner 1,500-step stroll (+150 XP)</span>
+                          </label>
+                        </div>
+                        <div class="proto-actions">
+                          <button type="button" class="btn btn--secondary btn--sm" data-jump-screen="1">&larr; Back</button>
+                          <button type="button" class="btn btn--primary btn--sm" data-jump-screen="3">Launch Daily Dashboard &rarr;</button>
+                        </div>
+                      </div>
+                      <div class="proto-card proto-card--soft">
+                        <h4 class="proto-subtitle">Combo Bonus Preview</h4>
+                        <p class="proto-text">Selected habits sync straight to your Daily Check-in card.</p>
+                        <p class="proto-stat-big" id="sim-selected-xp">+200 XP / day</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Screen 3: Flow 2 Daily Step & Habit Check-in -->
+                  <div class="proto-screen" data-proto-screen="3">
+                    <div class="proto-grid">
+                      <div class="proto-card">
+                        <span class="proto-tag">Flow 2 · Screen 3/5</span>
+                        <div class="proto-header-row">
+                          <h3 class="proto-title">Today&rsquo;s Step Quest</h3>
+                          <span class="proto-badge proto-badge--accent" id="sim-streak-badge">18-Day Streak</span>
+                        </div>
+                        <div class="proto-step-summary">
+                          <div>
+                            <p class="proto-stat-big" id="sim-step-count">6,920</p>
+                            <p class="proto-text">of <span id="sim-step-goal-text">8,500</span> steps (<span id="sim-step-pct">81%</span>)</p>
+                          </div>
+                          <button type="button" class="btn btn--primary btn--sm" id="sim-add-steps">+1,000 Steps</button>
+                        </div>
+                        <div class="proto-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="81" id="sim-progress-bar">
+                          <div class="proto-progress-fill" id="sim-progress-fill" style="width: 81%;"></div>
+                        </div>
+                        <div class="proto-actions">
+                          <button type="button" class="btn btn--secondary btn--sm" data-jump-screen="4">View Squad &amp; XP &rarr;</button>
+                        </div>
+                      </div>
+
+                      <div class="proto-card proto-card--soft">
+                        <h4 class="proto-subtitle">Quick Habit Check-in</h4>
+                        <div class="proto-checklist" id="sim-daily-habits">
+                          <label class="proto-check-item">
+                            <input type="checkbox" checked class="sim-daily-check" data-xp="120" />
+                            <span>Morning sunlight walk (+120 XP)</span>
+                          </label>
+                          <label class="proto-check-item">
+                            <input type="checkbox" class="sim-daily-check" data-xp="80" />
+                            <span>2.0L hydration checkpoint (+80 XP)</span>
+                          </label>
+                          <label class="proto-check-item">
+                            <input type="checkbox" class="sim-daily-check" data-xp="150" />
+                            <span>Post-dinner 1,500-step stroll (+150 XP)</span>
+                          </label>
+                        </div>
+                        <p class="proto-xp-line">Earned today: <strong id="sim-today-xp">+120 XP</strong></p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Screen 4: Flow 2 Squad League & Milestones -->
+                  <div class="proto-screen" data-proto-screen="4">
+                    <div class="proto-grid">
+                      <div class="proto-card">
+                        <span class="proto-tag">Flow 2 · Screen 4/5</span>
+                        <h3 class="proto-title">Silver Trail Squad (Week 12)</h3>
+                        <p class="proto-text">6 pace-matched walkers competing for weekend relay badges.</p>
+                        <ol class="proto-leaderboard">
+                          <li><span>1. Maya R.</span><strong>61,400 steps</strong></li>
+                          <li><span>2. Devin K.</span><strong>58,920 steps</strong></li>
+                          <li class="is-you"><span>3. You (Trailblazer)</span><strong id="sim-squad-steps">56,420 steps</strong></li>
+                          <li><span>4. Priya S.</span><strong>52,180 steps</strong></li>
+                        </ol>
+                        <div class="proto-actions">
+                          <button type="button" class="btn btn--secondary btn--sm" data-jump-screen="3">&larr; Back to Today</button>
+                          <button type="button" class="btn btn--primary btn--sm" data-jump-screen="5">Streak Settings &rarr;</button>
+                        </div>
+                      </div>
+                      <div class="proto-card proto-card--soft">
+                        <h4 class="proto-subtitle">Weekly Relay Chest</h4>
+                        <p class="proto-text">Squad is <strong>92%</strong> toward the 300k collective step milestone.</p>
+                        <span class="proto-badge proto-badge--primary">+250 Bonus XP Ready</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Screen 5: Flow 3 Streak & Reminder Settings -->
+                  <div class="proto-screen" data-proto-screen="5">
+                    <div class="proto-grid">
+                      <div class="proto-card">
+                        <span class="proto-tag">Flow 3 · Screen 5/5</span>
+                        <h3 class="proto-title">Streak Shield &amp; Reminders</h3>
+                        <p class="proto-text">Configure automatic rest-day streak freezes and quiet-hour nudges.</p>
+                        <div class="proto-settings-list">
+                          <label class="proto-toggle-row">
+                            <span>
+                              <strong>Auto Streak Freeze</strong>
+                              <small>Uses 1 shield automatically on missed recovery days (2 shields left)</small>
+                            </span>
+                            <input type="checkbox" id="sim-freeze-toggle" checked />
+                          </label>
+                          <div class="proto-control">
+                            <label for="sim-reminder-time" class="proto-label">Daily Evening Nudge Window</label>
+                            <select id="sim-reminder-time" class="proto-select">
+                              <option value="18:30">6:30 PM (Before dinner)</option>
+                              <option value="19:30" selected>7:30 PM (Post-dinner stroll)</option>
+                              <option value="20:30">8:30 PM (Wind-down check)</option>
+                            </select>
+                          </div>
+                        </div>
+                        <p class="proto-save-note" id="sim-settings-status" aria-live="polite">
+                          Auto Streak Freeze active · Reminder set for 7:30 PM
+                        </p>
+                      </div>
+                      <div class="proto-card proto-card--soft">
+                        <h4 class="proto-subtitle">Recovery Policy</h4>
+                        <p class="proto-text">Rest days preserve streaks without penalty when Auto Freeze is enabled or 60% baseline is met.</p>
+                        <button type="button" class="btn btn--secondary btn--sm" data-jump-screen="1">Restart Flow 1</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="simulator-footer-nav">
+            <button type="button" class="btn btn--secondary btn--sm" id="sim-prev-btn">&larr; Previous Screen</button>
+            <span class="simulator-footer-nav__hint">Tip: Switch device frames above to inspect responsive behavior across 375px, 768px, and 1440px.</span>
+            <button type="button" class="btn btn--primary btn--sm" id="sim-next-btn">Next Screen &rarr;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Usability Test Plan & Live SUS Calculator -->
+    <section class="section section--tinted" id="test-plan" aria-labelledby="test-plan-title">
+      <div class="container">
+        <header class="section__header">
+          <p class="section__kicker">Methodology &amp; Metrics</p>
+          <h2 class="section__title" id="test-plan-title">Usability Test Plan &amp; Live SUS Calculator</h2>
+          <p class="section__lead">
+            Moderated 30-minute sessions structured with a neutral briefing script, 4 task scenarios, objective completion metrics, and the 10-item System Usability Scale (SUS).
+          </p>
+        </header>
+
+        <!-- Briefing Script Card -->
+        <article class="briefing-card">
+          <div class="briefing-card__header">
+            <h3>Moderator Briefing Script (Verbatim Guide)</h3>
+            <a class="btn btn--ghost btn--sm" href="docs/usability-test-plan.md">View Full Markdown Plan</a>
+          </div>
+          <blockquote class="briefing-quote">
+            &ldquo;Thank you for joining today&rsquo;s StridePulse session. We&rsquo;re testing the prototype—not you—so there are no wrong answers. Please think aloud as you explore each screen, especially if anything feels unclear or unexpected. If you get stuck, tell me what you expected to happen before moving on.&rdquo;
+          </blockquote>
+        </article>
+
+        <!-- 4 Task Scenarios & Completion Metrics -->
+        <div class="tasks-table-wrap">
+          <table class="data-table">
+            <caption class="sr-only">Four usability task scenarios with completion rates and average time on task</caption>
+            <thead>
+              <tr>
+                <th scope="col">Task Scenario</th>
+                <th scope="col">Target Flow &amp; Viewport</th>
+                <th scope="col">Completion Rate</th>
+                <th scope="col">Avg. Time on Task</th>
+                <th scope="col">Key Observation</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <strong>T1: Baseline Calibration &amp; Habit Stack</strong><br />
+                  <span class="table-sub">Set an 8,500-step target and choose 2 morning habits.</span>
+                </td>
+                <td>Flow 1 (S1–S2)<br /><span class="table-sub">375px / 768px / 1440px</span></td>
+                <td><span class="metric-pill metric-pill--pass">100% (3/3)</span></td>
+                <td><strong>44s</strong> <span class="table-sub">(target &le; 60s)</span></td>
+                <td>2/3 participants wanted a quick &ldquo;Recommended&rdquo; preset button beside the slider.</td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>T2: Log Daily Steps &amp; Check Off Habit</strong><br />
+                  <span class="table-sub">Log +1,000 steps and mark hydration complete.</span>
+                </td>
+                <td>Flow 2 (S3)<br /><span class="table-sub">375px / 768px / 1440px</span></td>
+                <td><span class="metric-pill metric-pill--pass">100% (3/3)</span></td>
+                <td><strong>21s</strong> <span class="table-sub">(target &le; 35s)</span></td>
+                <td>Progress ring feedback was praised; desktop users checked top summary first.</td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>T3: Inspect Squad Rank &amp; Milestone Chest</strong><br />
+                  <span class="table-sub">Locate current rank and team relay progress.</span>
+                </td>
+                <td>Flow 2 (S4)<br /><span class="table-sub">768px / 1440px</span></td>
+                <td><span class="metric-pill metric-pill--pass">100% (3/3)</span></td>
+                <td><strong>28s</strong> <span class="table-sub">(target &le; 40s)</span></td>
+                <td>1 participant tapped the streak pill expecting it to open leaderboard history.</td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>T4: Enable Streak Freeze &amp; Set Quiet Reminder</strong><br />
+                  <span class="table-sub">Turn on Auto Streak Freeze and select 7:30 PM nudge.</span>
+                </td>
+                <td>Flow 3 (S5)<br /><span class="table-sub">375px / 768px / 1440px</span></td>
+                <td><span class="metric-pill metric-pill--warn">66.7% (2/3)</span></td>
+                <td><strong>68s</strong> <span class="table-sub">(target &le; 50s)</span></td>
+                <td>P1 (Mobile) struggled to discover Settings from S3 without a direct shield shortcut.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Interactive System Usability Scale (SUS) Calculator -->
+        <div class="sus-panel" id="sus-calculator">
+          <div class="sus-panel__header">
+            <div>
+              <h3>Interactive System Usability Scale (SUS) Calculator</h3>
+              <p class="sus-panel__sub">Rate all 10 standard Brooke (1996) items (1 = Strongly Disagree, 5 = Strongly Agree) to calculate the live score out of 100.</p>
+            </div>
+            <div class="sus-score-box" aria-live="polite">
+              <span class="sus-score-box__label">Live SUS Score</span>
+              <strong class="sus-score-box__value" id="sus-total-score">82.5</strong>
+              <span class="sus-score-box__grade" id="sus-grade-badge">Grade A &middot; Excellent (&ge; 80.3)</span>
+            </div>
+          </div>
+
+          <div class="sus-actions-bar">
+            <button type="button" class="btn btn--secondary btn--sm" id="sus-load-baseline">Load Study Average (82.5)</button>
+            <button type="button" class="btn btn--secondary btn--sm" id="sus-load-mobile">Load P1 Mobile Session (75.0)</button>
+            <button type="button" class="btn btn--ghost btn--sm" id="sus-reset">Reset Neutral (50.0)</button>
+          </div>
+
+          <form class="sus-grid" id="sus-form">
+            <!-- Rendered and synchronized by app.js with accessible fieldsets -->
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Moderated Testing & Affinity Synthesis -->
+    <section class="section" id="synthesis" aria-labelledby="synthesis-title">
+      <div class="container">
+        <header class="section__header">
+          <p class="section__kicker">Participant Insights &amp; FigJam/Miro Clustering</p>
+          <h2 class="section__title" id="synthesis-title">Moderated Testing &amp; Affinity Synthesis</h2>
+          <p class="section__lead">
+            Synthesized observations from 3 cross-device moderated sessions, clustered into FigJam/Miro affinity themes and tagged by severity and frequency.
+          </p>
+        </header>
+
+        <!-- 3 Participant Session Profiles -->
+        <div class="participants-grid">
+          <article class="participant-card">
+            <div class="participant-card__top">
+              <span class="participant-badge">P1 &middot; Mobile (375px)</span>
+              <span class="sus-mini">SUS: 75.0</span>
+            </div>
+            <h3>Maya L. &middot; Daily Commuter</h3>
+            <p class="participant-card__meta">3/4 Tasks Completed &middot; iOS Habit App User</p>
+            <blockquote class="participant-quote">
+              &ldquo;Checking off my morning walk felt instant, but when I looked for Streak Freeze on my phone, I tapped the flame icon twice before finding Settings.&rdquo;
+            </blockquote>
+          </article>
+
+          <article class="participant-card">
+            <div class="participant-card__top">
+              <span class="participant-badge">P2 &middot; Tablet (768px)</span>
+              <span class="sus-mini">SUS: 85.0</span>
+            </div>
+            <h3>Arjun K. &middot; Remote Engineer</h3>
+            <p class="participant-card__meta">4/4 Tasks Completed &middot; Smartwatch Owner</p>
+            <blockquote class="participant-quote">
+              &ldquo;The two-column split on Tablet keeps the step ring and habits visible together. I just wished the onboarding slider had one-tap presets.&rdquo;
+            </blockquote>
+          </article>
+
+          <article class="participant-card">
+            <div class="participant-card__top">
+              <span class="participant-badge">P3 &middot; Desktop (1440px)</span>
+              <span class="sus-mini">SUS: 87.5</span>
+            </div>
+            <h3>Elena M. &middot; Weekend Trail Walker</h3>
+            <p class="participant-card__meta">4/4 Tasks Completed &middot; Spreadsheet Tracker</p>
+            <blockquote class="participant-quote">
+              &ldquo;The contrast and readability are crisp on a large monitor. Clarifying how squad relays calculate bonus XP would make the leaderboard even clearer.&rdquo;
+            </blockquote>
+          </article>
+        </div>
+
+        <!-- Filter Controls for Affinity Findings -->
+        <div class="filter-bar" role="region" aria-label="Filter affinity clusters by severity and flow">
+          <div class="filter-bar__group">
+            <span class="toolbar-label" id="sev-filter-label">Severity:</span>
+            <div class="segmented" role="group" aria-labelledby="sev-filter-label">
+              <button type="button" class="segmented__btn is-active" data-filter-severity="all" aria-pressed="true">All</button>
+              <button type="button" class="segmented__btn" data-filter-severity="critical" aria-pressed="false">Critical</button>
+              <button type="button" class="segmented__btn" data-filter-severity="high" aria-pressed="false">High</button>
+              <button type="button" class="segmented__btn" data-filter-severity="medium" aria-pressed="false">Medium</button>
+              <button type="button" class="segmented__btn" data-filter-severity="low" aria-pressed="false">Low</button>
+            </div>
+          </div>
+
+          <div class="filter-bar__group">
+            <span class="toolbar-label" id="flow-filter-label">Flow:</span>
+            <div class="segmented" role="group" aria-labelledby="flow-filter-label">
+              <button type="button" class="segmented__btn is-active" data-filter-flow="all" aria-pressed="true">All Flows</button>
+              <button type="button" class="segmented__btn" data-filter-flow="flow-1" aria-pressed="false">Flow 1</button>
+              <button type="button" class="segmented__btn" data-filter-flow="flow-2" aria-pressed="false">Flow 2</button>
+              <button type="button" class="segmented__btn" data-filter-flow="flow-3" aria-pressed="false">Flow 3</button>
+            </div>
+          </div>
+
+          <span class="filter-count" id="filter-count" aria-live="polite">Showing 6 of 6 findings</span>
+        </div>
+
+        <!-- FigJam / Miro Affinity Clusters Grid -->
+        <div class="affinity-grid" id="affinity-grid">
+          <article class="affinity-card" data-severity="critical" data-flow="flow-3">
+            <div class="affinity-card__tags">
+              <span class="sev-tag sev-tag--critical">Critical</span>
+              <span class="freq-tag">2/3 Participants</span>
+              <span class="flow-tag">Flow 3 · S5</span>
+            </div>
+            <h3>Streak Freeze Discovery Gap on Mobile</h3>
+            <p class="affinity-cluster-name">Cluster: Streak Recovery &amp; Notification Control</p>
+            <p class="affinity-desc">
+              On 375px viewports, users expected tapping the &ldquo;18-Day Streak&rdquo; pill on Screen 3 to open Streak Shield controls, leading to a failed task completion for P1 and a 68s average time on T4.
+            </p>
+          </article>
+
+          <article class="affinity-card" data-severity="high" data-flow="flow-1">
+            <div class="affinity-card__tags">
+              <span class="sev-tag sev-tag--high">High</span>
+              <span class="freq-tag">2/3 Participants</span>
+              <span class="flow-tag">Flow 1 · S1</span>
+            </div>
+            <h3>Slider Precision Friction in Onboarding</h3>
+            <p class="affinity-cluster-name">Cluster: Onboarding Goal Clarity</p>
+            <p class="affinity-desc">
+              Fine-tuning a 500-step slider on touch screens required multiple thumb adjustments. Participants requested one-tap presets (6k, 8.5k, 10k) alongside the recommended baseline badge.
+            </p>
+          </article>
+
+          <article class="affinity-card" data-severity="high" data-flow="flow-2">
+            <div class="affinity-card__tags">
+              <span class="sev-tag sev-tag--high">High</span>
+              <span class="freq-tag">2/3 Participants</span>
+              <span class="flow-tag">Flow 2 · S3</span>
+            </div>
+            <h3>Unclear Distinction Between Auto-Synced &amp; Manual Steps</h3>
+            <p class="affinity-cluster-name">Cluster: Habit Check-in &amp; Feedback</p>
+            <p class="affinity-desc">
+              When testing Screen 3, P1 and P3 hesitated before using &ldquo;+1,000 Steps,&rdquo; unsure whether the app synced automatically from HealthKit or required manual step entry.
+            </p>
+          </article>
+
+          <article class="affinity-card" data-severity="medium" data-flow="flow-2">
+            <div class="affinity-card__tags">
+              <span class="sev-tag sev-tag--medium">Medium</span>
+              <span class="freq-tag">2/3 Participants</span>
+              <span class="flow-tag">Flow 2 · S4</span>
+            </div>
+            <h3>Squad Relay Bonus XP Rules Need Inline Tooltip</h3>
+            <p class="affinity-cluster-name">Cluster: Habit Check-in &amp; Feedback</p>
+            <p class="affinity-desc">
+              Participants liked the non-competitive 6-person pod format on Screen 4, but wanted a clear breakdown showing how collective steps trigger the +250 XP weekend chest.
+            </p>
+          </article>
+
+          <article class="affinity-card" data-severity="medium" data-flow="flow-3">
+            <div class="affinity-card__tags">
+              <span class="sev-tag sev-tag--medium">Medium</span>
+              <span class="freq-tag">1/3 Participants</span>
+              <span class="flow-tag">Flow 3 · S5</span>
+            </div>
+            <h3>Reminder Confirmation Feedback Was Subtle</h3>
+            <p class="affinity-cluster-name">Cluster: Streak Recovery &amp; Notification Control</p>
+            <p class="affinity-desc">
+              Changing the evening nudge dropdown updated text quietly below the fold on 375px Mobile; P1 wanted an explicit &ldquo;Saved&rdquo; toast or badge confirmation.
+            </p>
+          </article>
+
+          <article class="affinity-card" data-severity="low" data-flow="flow-1">
+            <div class="affinity-card__tags">
+              <span class="sev-tag sev-tag--low">Low</span>
+              <span class="freq-tag">3/3 Participants</span>
+              <span class="flow-tag">Flow 1 · S2</span>
+            </div>
+            <h3>Habit Limit Cap (Max 3) Well Received, Needs Counter</h3>
+            <p class="affinity-cluster-name">Cluster: Onboarding Goal Clarity</p>
+            <p class="affinity-desc">
+              All 3 participants appreciated capping daily habits at 3 to prevent burnout, and suggested displaying a &ldquo;2 of 3 selected&rdquo; pill above the checklist.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Written Case Study & Prioritized Before/After Recommendations -->
+    <section class="section section--tinted" id="case-study" aria-labelledby="case-study-title">
+      <div class="container">
+        <header class="section__header">
+          <p class="section__kicker">Case Study &amp; Action Plan</p>
+          <h2 class="section__title" id="case-study-title">Prioritized Before / After Recommendations</h2>
+          <p class="section__lead">
+            Translating moderated usability findings into concrete, high-impact UI iterations ranked by severity, implementation effort, and projected SUS lift.
+          </p>
+        </header>
+
+        <div class="recommendations-list">
+          <article class="rec-card">
+            <div class="rec-card__header">
+              <div>
+                <span class="sev-tag sev-tag--critical">P0 · Critical Fix</span>
+                <h3>Make Streak Pill Deep-Link Directly to Streak Shield Settings</h3>
+              </div>
+              <span class="impact-pill">Projected T4 Time: 68s &rarr; &le; 25s</span>
+            </div>
+            <div class="before-after-grid">
+              <div class="ba-box ba-box--before">
+                <h4>Before (Tested Prototype)</h4>
+                <p>The &ldquo;18-Day Streak&rdquo; pill on Screen 3 is static text; users must spot the top-right Settings tab to manage Streak Freeze shields.</p>
+              </div>
+              <div class="ba-box ba-box--after">
+                <h4>After (Recommended Design)</h4>
+                <p>Convert the streak pill into an interactive button showing shield count (<code>18d · 2 Shields</code>) that opens a bottom sheet / Screen 5 Streak Shield drawer.</p>
+              </div>
+            </div>
+            <p class="rec-rationale"><strong>Rationale:</strong> Aligns navigation with users&rsquo; mental model (discovering streak protection directly where streaks are displayed) and eliminates the sole task failure in T4.</p>
+          </article>
+
+          <article class="rec-card">
+            <div class="rec-card__header">
+              <div>
+                <span class="sev-tag sev-tag--high">P1 · High Priority</span>
+                <h3>Add One-Tap Baseline Preset Chips Beside Onboarding Slider</h3>
+              </div>
+              <span class="impact-pill">Projected T1 Time: 44s &rarr; &le; 28s</span>
+            </div>
+            <div class="before-after-grid">
+              <div class="ba-box ba-box--before">
+                <h4>Before (Tested Prototype)</h4>
+                <p>Onboarding Screen 1 relies solely on a continuous range slider (4,000–15,000), requiring careful thumb dragging on 375px touch devices.</p>
+              </div>
+              <div class="ba-box ba-box--after">
+                <h4>After (Recommended Design)</h4>
+                <p>Pair the slider with three 44px-tall preset chips (<code>6,000 Starter</code>, <code>8,500 Recommended</code>, <code>10,000 Active</code>) that snap the slider value immediately.</p>
+              </div>
+            </div>
+            <p class="rec-rationale"><strong>Rationale:</strong> Reduces motor effort on mobile touch screens while reinforcing the recommended adaptive baseline.</p>
+          </article>
+
+          <article class="rec-card">
+            <div class="rec-card__header">
+              <div>
+                <span class="sev-tag sev-tag--high">P1 · High Priority</span>
+                <h3>Surface Health Sync Status Badge &amp; Relabel Manual Step Entry</h3>
+              </div>
+              <span class="impact-pill">Reduces Sync Confusion by 100%</span>
+            </div>
+            <div class="before-after-grid">
+              <div class="ba-box ba-box--before">
+                <h4>Before (Tested Prototype)</h4>
+                <p>Screen 3 displays a prominent <code>+1,000 Steps</code> button with no sync status indicator, causing users to wonder if wearable steps sync automatically.</p>
+              </div>
+              <div class="ba-box ba-box--after">
+                <h4>After (Recommended Design)</h4>
+                <p>Show a subtle <code>Auto-synced 2m ago</code> status pill beneath the step ring and tuck manual adjustment into an optional <code>Log Offline Walk</code> action.</p>
+              </div>
+            </div>
+            <p class="rec-rationale"><strong>Rationale:</strong> Builds trust in automatic background tracking while preserving manual entry for treadmill or phone-free walks.</p>
+          </article>
+        </div>
+
+        <div class="docs-cta">
+          <div>
+            <h3>Full Written Research Documentation</h3>
+            <p>Inspect the complete moderated test protocol, raw 3-participant matrix, and full case study write-up in Markdown.</p>
+          </div>
+          <div class="docs-cta__actions">
+            <a class="btn btn--primary btn--sm" href="docs/usability-test-plan.md">Usability Test Plan (.md)</a>
+            <a class="btn btn--secondary btn--sm" href="docs/case-study-report.md">Case Study Report (.md)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p><strong>StridePulse Multi-Device Usability Testing Suite</strong> &middot; WCAG AA Contrast (&ge; 4.5:1) &middot; 375px / 768px / 1440px Verified</p>
+      <p>&copy; 2026 StridePulse UX Case Study</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
